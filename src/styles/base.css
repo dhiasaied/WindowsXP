@@ -1,0 +1,82 @@
+:root {
+  --ui: Tahoma, Verdana, "DejaVu Sans", sans-serif;
+  --title: "Trebuchet MS", Tahoma, sans-serif;
+  --display: "Libre Franklin Variable", "Franklin Gothic Medium", Arial, sans-serif;
+  --face: #ece9d8;
+  --bar: 34px;
+  --base: #0a5be0; --light: #3f97ff; --dark: #0a3bb5;
+  --bar-base: #245edb; --bar-light: #4d93f7; --bar-dark: #1941a5;
+  --tray-a: #139ee9; --tray-b: #0e78c4;
+  --side-a: #7ba2e7; --side-b: #6375d6; --link: #215dc6;
+  --sel: #316ac5;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #5a9ae6; }
+html.is-locked { overflow: hidden; }
+body { font: 15px/1.5 var(--ui); color: #111; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid #ffb52e; outline-offset: 2px; }
+.ico { display: block; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.stage { position: fixed; inset: 0; z-index: 0; }
+.stage.is-hidden { visibility: hidden; }
+.stage.still { background: url(/wallpaper.jpg) center / cover; }
+.stage canvas { display: block; touch-action: pan-y; }
+
+.inside { position: fixed; inset: 0; z-index: 20; visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+.inside.is-desktop { visibility: visible; opacity: 1; transition: opacity .35s; }
+.blackout { position: absolute; inset: 0; background: #07090b; }
+
+.loader { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 18px; color: #fff; background: linear-gradient(#2f78dc, #8cc1f4 62%, #6aa92f 62.2%, #4a8a1a); }
+.loader p { margin: 0; font: 600 20px var(--display); text-shadow: 0 1px 6px #1d4f9c; }
+.boot-bar { width: 190px; height: 17px; padding: 2px; border: 2px solid #c9cdd4; border-radius: 5px; background: #000; overflow: hidden; }
+.boot-bar i { display: block; width: 42px; height: 100%; border-radius: 1px; background: repeating-linear-gradient(90deg, #4f86f0 0 11px, #000 11px 15px); animation: run 1.9s linear infinite; }
+@keyframes run { from { transform: translateX(-46px); } to { transform: translateX(188px); } }
+
+/* Start button and taskbar, shared by the page and the desktop */
+.start { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 22px 3px 10px; border: 0; border-radius: 0 9px 9px 0; color: #fff; font: italic 700 20px var(--display); letter-spacing: -.3px; text-shadow: 1px 1px 2px rgba(0,0,0,.55);
+  background: linear-gradient(#5eac56, #3c873c 12%, #388e38 55%, #3f9a3f 80%, #2c6b2c); box-shadow: inset 0 3px 4px -2px rgba(255,255,255,.6), inset -4px -4px 8px -3px rgba(0,40,0,.45), 3px 0 6px -2px rgba(0,0,0,.5); }
+.start:hover { filter: brightness(1.1); }
+.start:active, .start.is-open { filter: brightness(.86); }
+.start.big { height: 56px; padding: 0 30px 4px 20px; gap: 10px; border-radius: 10px; font-size: 29px; box-shadow: inset 0 3px 4px -2px rgba(255,255,255,.6), inset -4px -4px 8px -3px rgba(0,40,0,.45), 0 6px 18px rgba(10,40,0,.35); }
+.taskbar { position: fixed; inset: auto 0 0; z-index: 900; display: flex; height: calc(var(--bar) + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); color: #fff; font-size: 12px;
+  background: linear-gradient(var(--bar-dark), var(--bar-light) 6%, var(--bar-base) 16%, var(--bar-base) 86%, var(--bar-dark)); }
+.taskbar > .start { flex: none; }
+.tasks { flex: 1; min-width: 0; display: flex; gap: 3px; padding: 3px 6px 3px 10px; }
+.tasks button { flex: 0 1 170px; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 0; border-radius: 3px; color: #fff; text-align: left; background: linear-gradient(var(--bar-light), var(--bar-base) 25%); box-shadow: inset 0 1px 1px rgba(255,255,255,.35), inset 0 -2px 3px rgba(0,0,0,.15); }
+.tasks button:hover { filter: brightness(1.13); }
+.tasks button.is-active { background: var(--bar-dark); box-shadow: inset 0 1px 4px rgba(0,0,0,.5); }
+.tasks span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tray { position: relative; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 12px 0 10px; background: linear-gradient(var(--tray-b), var(--tray-a) 14%, var(--tray-a) 80%, var(--tray-b)); border-left: 1px solid #1a4f9f; box-shadow: inset 1px 0 0 rgba(255,255,255,.4); }
+.tray time { white-space: nowrap; }
+.tray-btn { display: grid; place-items: center; width: 28px; height: 28px; margin-left: -6px; padding: 0; border: 0; background: none; }
+
+/* Window frame, shared by the page and the desktop */
+.win { display: flex; flex-direction: column; border-radius: 8px 8px 0 0; padding: 0 3px 3px; background: var(--dark); box-shadow: 0 6px 22px rgba(0,20,60,.4); }
+.titlebar { flex: none; display: flex; align-items: center; gap: 5px; height: 29px; margin: 0 -3px; padding: 0 5px 0 7px; border-radius: 8px 8px 0 0; color: #fff; user-select: none; touch-action: none;
+  background: linear-gradient(var(--light), var(--base) 9%, var(--base) 45%, color-mix(in srgb, var(--base) 82%, #5cb0ff) 88%, var(--dark)); }
+.titlebar h2, .titlebar p { flex: 1; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 13.5px var(--title); text-shadow: 1px 1px 1px #0f1f7a; }
+.win:not(.is-active) .titlebar { filter: saturate(.62) brightness(1.18); }
+.winbody { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--face); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; min-width: 78px; padding: 3px 14px; border: 1px solid #003c74; border-radius: 3px; color: #111; font-size: 13px; text-decoration: none; background: linear-gradient(#fff, #f3f2ea 80%, #dcd8c8); }
+.btn:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #f8b636; }
+.btn:active:not(:disabled) { background: #dedbcd; }
+.btn:disabled { color: #a1a192; border-color: #c9c7ba; background: #f5f4ea; }
+
+@media (max-width: 720px) {
+  :root { --bar: 44px; }
+  .taskbar > .start { padding-right: 16px; font-size: 21px; }
+  .tasks { padding-left: 6px; }
+  .tasks button { flex: 0 1 44px; justify-content: center; padding: 0; }
+  .tasks span { display: none; }
+  .tray { padding: 0 9px 0 8px; }
+  .tray-btn { width: 36px; height: 40px; }
+  .btn { min-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-bar i { animation-duration: 6s; }
+  .inside { transition: none; }
+}
